@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С Днём энергетика!</title>
+<meta name="claude:search" content="Раскрывающаяся поздравительная открытка ко Дню энергетика. Нажмите на тёмно-синюю обложку с жёлтой молнией, и она откроется с поздравлением.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+:root{box-sizing:border-box;--bg:#e9edf6;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#060b18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#060b18}
+:root[data-theme="light"]{--bg:#e9edf6}
+html,body{height:100%;margin:0}
+body{background:var(--bg);display:grid;place-items:center;font-family:Montserrat,sans-serif;text-align:center}
+.card{position:relative;width:min(86vw,58vh,420px);aspect-ratio:3/4;perspective:1400px;cursor:pointer;border:0;padding:0;background:none;font:inherit}
+.in,.cover{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;box-sizing:border-box}
+.in{background:#fff8e1;color:#0d1b3d;box-shadow:0 18px 40px #0005}
+.cover{background:#0d1b3d;color:#fff;transform-origin:left;transition:transform 1.1s ease,opacity .5s ease .6s;backface-visibility:hidden}
+.open .cover{transform:rotateY(-150deg);opacity:0;pointer-events:none}
+b{font-size:clamp(24px,7vw,34px);font-weight:800;line-height:1.2}
+p{margin:0;line-height:1.6;font-size:clamp(14px,4vw,18px)}
+.y{color:#ffd23f}
+@media (prefers-reduced-motion:reduce){.cover{transition:none}}
+</style>
+</head>
+<body>
+<button class="card" onclick="next(this)">
+<span class="in">
+<b>С Днём энергетика!</b>
+<p id="t" aria-live="polite">Спасибо за свет и тепло в наших домах! Желаем крепкого здоровья, работы без аварий и неиссякаемой энергии.</p>
+<small id="n">Нажмите, чтобы прочитать ещё · 1 из 6</small>
+</span>
+<span class="cover">
+<svg width="30%" viewBox="0 0 200 300" aria-hidden="true"><polygon points="120,0 20,170 90,170 60,300 180,115 106,115 160,0" fill="#ffd23f"/></svg>
+<b>22 декабря<br><span class="y">День энергетика</span></b>
+<p>Нажмите, чтобы открыть</p>
+</span>
+</button>
+<script>
+const w=[
+'Спасибо за свет и тепло в наших домах! Желаем крепкого здоровья, работы без аварий и неиссякаемой энергии.',
+'Пусть напряжение будет только в сетях, а в семье всегда царят спокойствие, лад и взаимопонимание!',
+'Желаем ярких идей, мощных свершений и бесперебойного потока радости. Пусть удача подключится к вам навсегда!',
+'Вы несёте людям свет в любую погоду. Пусть этот свет возвращается к вам добром, уважением и достойной зарплатой!',
+'Пусть внутренняя батарейка не садится, оборудование не подводит, а каждая смена проходит спокойно и безопасно!',
+'Здоровья крепкого, как опоры ЛЭП, счастья без перебоев и тепла, которого хватит на всех ваших близких!'];
+let i=0;
+function next(c){
+if(!c.classList.contains('open')){c.classList.add('open');return}
+i=(i+1)%w.length;
+document.getElementById('t').textContent=w[i];
+document.getElementById('n').textContent='Нажмите, чтобы прочитать ещё · '+(i+1)+' из '+w.length;
+}
+</script>
+</body>
+</html>
